@@ -6,7 +6,7 @@ Adds one column per CUBRID type to a table only this run uses, writes a value, r
 
 ## Run it
 
-You need Docker and Rust 1.77 or newer. From the repository root:
+You need Docker and Rust 1.85 or newer. From the repository root:
 
 ```sh
 scripts/cubrid-up.sh && scripts/cubrid-wait.sh
@@ -32,7 +32,7 @@ VARCHAR(20)            verified     String("한글 äöü")
 STRING                 verified     String("")
 CHAR(5)                differs      sent String("ab") got String("ab   ")
 BIT VARYING(64)        verified     Bytes([0, 255, 16])
-BIT VARYING(64)        differs      sent Bytes([]) got Null
+BIT VARYING(64)        unsupported  insert failed: protocol error: invalid packet: parameter 2 is an empty byte string, which the server woul
 DATE                   verified     Date { year: 2026, month: 12, day: 22 }
 TIME                   verified     Time { hour: 23, minute: 59, second: 58 }
 TIMESTAMP              verified     Timestamp { year: 2026, month: 12, day: 22, hour: 9, minute: 30, second: 0 }
@@ -61,7 +61,7 @@ Verdicts: **verified** means the value sent through a parameter came back equal;
 | `FLOAT`, `DOUBLE` | `Float`, `Double` | Verified for the values above (`0.1` returns the same `f64`) |
 | `VARCHAR`, `STRING` | `String` | Verified, including quotes, UTF-8 (Korean, umlauts) and the empty string |
 | `CHAR(n)` | `String` | Verified with SQL padding: `'ab'` in `CHAR(5)` comes back as `"ab   "`. Trim if you need the unpadded text |
-| `BIT VARYING` | `Bytes` | Verified for non-empty bytes. **An empty byte string comes back as NULL** |
+| `BIT VARYING` | `Bytes` | Verified for non-empty bytes. **An empty byte string is rejected** by the driver before it is sent (the server would store it as NULL); write `Value::Null` if that is what you mean |
 | `DATE`, `TIME`, `TIMESTAMP`, `DATETIME` | `Date`, `Time`, `Timestamp`, `Datetime` | Verified, including milliseconds on `DATETIME` |
 | `NUMERIC` | `String` | Represented only: exact decimal text, no numeric type. Parse with a decimal crate if you compute with it |
 | `MONETARY` | `Double` | Represented only, as `f64` |
@@ -77,13 +77,13 @@ The driver's own README lists collections as `Vec<Value>` and `BLOB`/`CLOB` as `
 
 | | |
 |---|---|
-| Date | 2026-12-22 |
-| Driver | `cubrid-rs` revision `f2feed108a4734f404da9a732635b2aace292aaa` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
+| Date | 2026-12-22 (re-verified on the new driver revision) |
+| Driver | `cubrid-rs` revision `f88e858521361bf72849a9de1768ad156d4796d0` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
 | Server | CUBRID 11.4.7 (11.4.7.1995-f39ab8c), image `cubrid/cubrid:11.4`, locale `en_US` |
-| Rust | built and run with 1.97.0; lowest that builds: 1.77 |
+| Rust | built and run with 1.97.0; lowest that builds: 1.85 (the driver declares `rust-version = "1.85"`) |
 | OS | Linux x86_64, Docker 29.10.1 |
 
 ## Driver behaviors relied on
 
-- Parameters are interpolated on the client at this revision (`Bytes` as `X'..'`, dates as typed literals). [cubrid-rs#81](https://github.com/cubrid-lab/cubrid-rs/pull/81) (open at the time of writing) moves to server-side binding and, per #6, rejects an empty byte string; re-run this recipe when the pin moves.
-- Gaps found here that still need `cubrid-rs` issues: collection decoding, the timezone types, LOB content, and the empty-`Bytes`-to-NULL round trip.
+- Parameters are bound on the server ([cubrid-rs#73](https://github.com/cubrid-lab/cubrid-rs/issues/73)); an empty `Bytes` parameter is refused with `parameter N is an empty byte string`.
+- Gaps found here that still need `cubrid-rs` issues: collection decoding, the timezone types and LOB content.

@@ -6,7 +6,7 @@
 
 ## Run it
 
-You need Docker and Rust 1.77 or newer. From the repository root:
+You need Docker and Rust 1.85 or newer. From the repository root:
 
 ```sh
 scripts/cubrid-up.sh && scripts/cubrid-wait.sh
@@ -31,7 +31,7 @@ NULL LOB: Null and Null
 
 ## What it shows
 
-- **Writing works.** A `Value::Bytes` or `Value::String` parameter is stored in a `BLOB` or `CLOB` column; the server converts it. At this revision the parameter is written into the SQL text on the client (200,000 bytes become 400,000 hex characters), so the whole value is in memory and in the statement.
+- **Writing works.** A `Value::Bytes` or `Value::String` parameter is stored in a `BLOB` or `CLOB` column; the server converts it. At this revision the parameter is bound on the server, but the whole value is still held in memory and sent in one request.
 - **Reading the column directly does not.** The driver returns `Bytes` for both columns, holding the LOB locator rather than the content. Do not treat those bytes as your data.
 - **Reading through SQL conversion works.** `SELECT BLOB_TO_BIT(doc), CLOB_TO_CHAR(note)` returns `Bytes` and `String` equal to what was written: checked here for 200,000 bytes and 160,000 characters of mixed Korean and ASCII text. A NULL LOB stays NULL.
 - **Limits.** There is no streaming: the value is read and written in one piece. Only the sizes above were checked; larger values are untested.
@@ -40,14 +40,14 @@ NULL LOB: Null and Null
 
 | | |
 |---|---|
-| Date | 2026-12-22 |
-| Driver | `cubrid-rs` revision `f2feed108a4734f404da9a732635b2aace292aaa` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
+| Date | 2026-12-22 (re-verified on the new driver revision) |
+| Driver | `cubrid-rs` revision `f88e858521361bf72849a9de1768ad156d4796d0` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
 | Server | CUBRID 11.4.7 (11.4.7.1995-f39ab8c), image `cubrid/cubrid:11.4` |
-| Rust | built and run with 1.97.0; lowest that builds: 1.77 |
+| Rust | built and run with 1.97.0; lowest that builds: 1.85 (the driver declares `rust-version = "1.85"`) |
 | OS | Linux x86_64, Docker 29.10.1 |
 
 ## Driver behaviors relied on
 
-- A `Bytes`/`String` parameter can be inserted into a `BLOB`/`CLOB` column (client-side interpolation at this revision; [cubrid-rs#81](https://github.com/cubrid-lab/cubrid-rs/pull/81) changes parameter handling, so re-run when the pin moves).
+- A `Bytes`/`String` parameter can be inserted into a `BLOB`/`CLOB` column (bound on the server at this revision, [cubrid-rs#73](https://github.com/cubrid-lab/cubrid-rs/issues/73)).
 - `BLOB_TO_BIT` and `CLOB_TO_CHAR` results come back as `Bytes` and `String`.
 - The missing LOB read API and the locator returned for direct reads need a `cubrid-rs` issue; the data types recipe shows the same result in its table.

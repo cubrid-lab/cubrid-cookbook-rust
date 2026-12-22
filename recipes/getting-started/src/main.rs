@@ -65,7 +65,7 @@ fn run(client: &mut Client, dsn: &Dsn, table: &str) -> Result<()> {
     println!("created table");
 
     // `?` placeholders take `Value`s. At this driver revision they are
-    // substituted into the SQL text on the client, with quotes escaped.
+    // bound on the server, not written into the SQL text.
     let insert = format!("INSERT INTO {table} (id, name) VALUES (?, ?)");
     let inserted = client.execute(&insert, &[Value::Int(1), Value::from("Ada")])?
         + client.execute(&insert, &[Value::Int(2), Value::Null])?;

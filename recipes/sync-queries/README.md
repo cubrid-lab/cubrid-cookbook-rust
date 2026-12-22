@@ -6,7 +6,7 @@ Shows which call to use for which statement, how to walk rows and find columns b
 
 ## Run it
 
-You need Docker and Rust 1.77 or newer. From the repository root:
+You need Docker and Rust 1.85 or newer. From the repository root:
 
 ```sh
 scripts/cubrid-up.sh && scripts/cubrid-wait.sh
@@ -51,10 +51,10 @@ large result: 2500 rows, server total 2500, sum of ids 3126250 (expected 3126250
 
 | | |
 |---|---|
-| Date | 2026-12-22 |
-| Driver | `cubrid-rs` revision `f2feed108a4734f404da9a732635b2aace292aaa` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
+| Date | 2026-12-22 (re-verified on the new driver revision) |
+| Driver | `cubrid-rs` revision `f88e858521361bf72849a9de1768ad156d4796d0` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
 | Server | CUBRID 11.4.7 (11.4.7.1995-f39ab8c), image `cubrid/cubrid:11.4` |
-| Rust | built and run with 1.97.0; lowest that builds: 1.77 |
+| Rust | built and run with 1.97.0; lowest that builds: 1.85 (the driver declares `rust-version = "1.85"`) |
 | OS | Linux x86_64, Docker 29.10.1 |
 
 ## Driver behaviors relied on, and one not relied on
