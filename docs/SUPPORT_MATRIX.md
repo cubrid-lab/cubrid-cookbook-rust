@@ -15,7 +15,7 @@ Status: planned. Verified recipes, CUBRID versions, Rust versions and driver rev
 | Transactions | Planned | Two-session visibility evidence |
 | Async, pooling | Planned | Driver cancellation and pool-capacity fixes released and verified |
 | Error handling, data types | Planned | Error and type behavior produced by live scenarios |
-| LOB | Not started | Public-API LOB round trip, or documented unsupported status |
+| LOB | Native LOB API unsupported at the pinned revision; SQL-conversion route verified in [`recipes/lob`](../recipes/lob/) | Public-API LOB round trip, or documented unsupported status |
 | Web API | Planned | Pooled async client and error handling recipes |
 | ORM integration | Not started | `diesel-cubrid` live CRUD suite passing and installable |
 | Operational-tool recipes | Not started | Released, verified tools |
