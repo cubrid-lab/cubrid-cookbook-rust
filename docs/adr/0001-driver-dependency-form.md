@@ -40,4 +40,4 @@ Replace `git`/`rev` with a version requirement for the first published version t
 
 - 2026-12-22: a scratch crate pinned to `cubrid-rs` revision `f2feed108a4734f404da9a732635b2aace292aaa` built from a clean directory and connected to CUBRID 11.4.7 (11.4.7.1995-f39ab8c): ping, DDL, parameterized insert and select, commit and rollback observed from a second connection.
 - The same crate, resolved fresh (no lock file), did not build on Rust 1.75 although the driver declares `rust-version = 1.75`: `thiserror` 2.0.21 requires 1.77. It built on 1.77, 1.80 and 1.85. Recipes therefore record the lowest Rust version that built them rather than repeating the driver's declared floor.
-- Still needed before acceptance: the first recipe (#3) built from a clean copy outside the repository with this pin.
+- 2026-12-22: `recipes/getting-started` (#3) built from a clean copy outside the repository with this pin (`scripts/copy-out-build.sh`) and its output matched `expected.txt`.
