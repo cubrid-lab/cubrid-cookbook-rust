@@ -1,0 +1,17 @@
+from CUBRID_DSN: user=cookbook password=(set) host=127.0.0.1 port=33000 database=cookbook autocommit=true timeout=30s
+server version: 11.4.7.1995
+defaults: user= password=(empty) host=localhost port=33000 database=somedb autocommit=true timeout=30s
+with options: user=u password=(set) host=db.example port=33001 database=app autocommit=false timeout=5s
+timeout=0 means no deadline: true
+autocommit=true -> true
+autocommit=1 -> true
+autocommit=yes -> true
+autocommit=TRUE -> false
+autocommit=on -> false
+timout=5&ssl=true is ignored: timeout stays 30s
+timeout=soon -> not a valid cubrid:// connection string
+percent-encoded password decodes to the same value: true
+connected with the percent-encoded DSN
+from separate variables: user=cookbook password=(set) host=127.0.0.1 port=33000 database=cookbook autocommit=true timeout=30s
+connected with the Dsn built from parts
+TLS: not available at this driver revision
