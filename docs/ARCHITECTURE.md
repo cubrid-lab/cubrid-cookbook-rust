@@ -1,6 +1,6 @@
 # Proposed architecture
 
-The repository is a Cargo workspace used for verification, but each recipe is a self-contained crate under `recipes/<topic>/` with its own manifest, README and expected output. A reader can copy one directory and build it without the rest. Shared prose lives in `docs/`; shared code does not exist: recipes may repeat small helpers so each stays copyable.
+The repository is a Cargo workspace used for verification, but each recipe is a self-contained crate under `recipes/<topic>/` with its own manifest, README and expected output. A reader can copy one directory and build it without the rest. Shared prose lives in `docs/`; shared code does not exist: recipes may repeat small helpers so each stays copyable. Naming, settings and the table rules are in [the environment and layout guide](ENVIRONMENT.md).
 
 ## Recipe contract
 
