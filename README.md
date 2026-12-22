@@ -1,19 +1,33 @@
 # CUBRID Rust Cookbook
 
-**Planned · Pre-development · CUBRID Lab**
+**Development-only recipes · CUBRID Lab**
 
 A Rust developer should be able to copy a small, verified example and use CUBRID in a real application: connect, run CRUD with parameters, commit and roll back, pool connections, handle errors and serve a web API. Every recipe in this repository must run as written against a disposable CUBRID 11.4 database before it is linked here.
 
 ## Status
 
-No recipe exists yet and nothing in this repository is runnable. The recipes will use the [`cubrid-rs`](https://github.com/cubrid-lab/cubrid-rs) crates, which are not yet published on crates.io, so the first recipes can only be verified against a pinned source revision. This document will list a recipe only after its live verification passes.
+The recipes below pass their live check on CUBRID 11.4 in CI (the `Recipes` workflow). They use the [`cubrid-rs`](https://github.com/cubrid-lab/cubrid-rs) crates, which are not published on crates.io yet, so every recipe pins one driver revision and is **development-only**: `cargo add cubrid-client` does not work yet ([decision 0001](docs/adr/0001-driver-dependency-form.md)). Each recipe's README gives the driver revision, server build and Rust version it was verified with.
 
-## Planned topics
+| Topic | Recipe |
+|---|---|
+| Getting started | [getting-started](recipes/getting-started/) |
+| Sync driver: queries, rows, NULL | [sync-queries](recipes/sync-queries/) |
+| CRUD | [crud](recipes/crud/) |
+| Prepared statements | [prepared-statements](recipes/prepared-statements/) |
+| Transactions | [transactions](recipes/transactions/) |
+| Async driver (Tokio) | [async-tokio](recipes/async-tokio/) |
+| Connection pooling | [connection-pooling](recipes/connection-pooling/) |
+| Error handling | [error-handling](recipes/error-handling/) |
+| Data types | [data-types](recipes/data-types/) |
+| LOB (native access unsupported; SQL-conversion route verified) | [lob](recipes/lob/) |
+| Configuration | [configuration](recipes/configuration/) |
+| Testing | [testing](recipes/testing/) |
+| Web API (axum) | [web-api](recipes/web-api/) |
 
-Getting started · Sync driver · Async driver · CRUD · Prepared statements · Transactions · Connection pooling · Error handling · Data types · LOB · Web API integration · ORM integration · Configuration · Testing · Performance · Production best practices.
+Not covered yet: ORM integration waits for `diesel-cubrid` to pass its live CRUD suite, and performance waits for measured results. Start a disposable database with [the environment guide](docs/ENVIRONMENT.md).
 
 Recipes for diagnostics, schema extraction and comparison, SQL static analysis and CI/CD checks are added only after the corresponding tool has a released, verified version.
 
-Planned topics are not features. A topic whose driver capability is unverified (for example server-side parameter binding, LOB or async cancellation) is documented with its actual status, or omitted.
+A topic whose driver capability is unverified is documented with its actual status, or omitted.
 
 [Production checklist](docs/PRODUCTION_CHECKLIST.md) · [Requirements](PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Development sequence](ROADMAP.md) · [Compatibility](docs/SUPPORT_MATRIX.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
