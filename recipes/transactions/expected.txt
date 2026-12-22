@@ -1,0 +1,13 @@
+server version: 11.4.7.1995
+A inserted 1, not committed: A sees 1, B sees 0
+A committed: B sees 1
+A inserted 2, in transaction: true
+A rolled back: A sees 1, B sees 1
+C inserted 3 and closed without commit: B sees 1
+D inserted 4 and was dropped without commit: B sees 1
+guard committed 5 and 6: B sees 3
+guard returned early: protocol error: server error -670: Operation would have caused one or more unique constraint violations.
+after early return: B sees 3, A in transaction: false
+panicked: true; B sees 3, A in transaction: false
+READ COMMITTED: A counted 3, B committed 9, A counted 4 in the same transaction
+REPEATABLE READ: A counted 4, B committed 10, A counted 4; after commit A counts 5
