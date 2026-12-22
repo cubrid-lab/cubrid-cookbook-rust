@@ -1,0 +1,21 @@
+server version: 11.4.7.1995
+POST /orders {"id":1,"customer":"Ada","items":[{"sku":"book","quantity":2},{"sku":"pen","quantity":5}]}
+  -> 201 Created {"id":1}
+GET /orders/1
+  -> 200 OK {"id":1,"customer":"Ada","items":[{"sku":"book","quantity":2},{"sku":"pen","quantity":5}]}
+GET /orders/2
+  -> 404 Not Found {"error":"order not found"}
+POST /orders {"id":1,"customer":"Ada","items":[]}
+  -> 409 Conflict {"error":"order or item already exists"}
+POST /orders {"id":2,"customer":"Grace","items":[{"sku":"lamp","quantity":1},{"sku":"lamp","quantity":3}]}
+  -> 409 Conflict {"error":"order or item already exists"}
+second session: orders [1], items for order 2: 0
+POST /orders {"id":"three"}
+  -> 422 Unprocessable Entity Failed to deserialize the JSON body into the target type: id: invalid type: string "three", expected i32 at line 1 column 13
+GET /orders/1
+  -> 503 Service Unavailable (retry-after: 1) {"error":"database busy, try again"}
+GET /orders/1
+  -> 200 OK {"id":1,"customer":"Ada","items":[{"sku":"book","quantity":2},{"sku":"pen","quantity":5}]}
+GET /orders/1
+  -> 503 Service Unavailable {"error":"database unavailable"}
+server shut down gracefully; pool closed
