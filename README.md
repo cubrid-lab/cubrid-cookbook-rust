@@ -23,8 +23,9 @@ The recipes below pass their live check on CUBRID 11.4 in CI (the `Recipes` work
 | Configuration | [configuration](recipes/configuration/) |
 | Testing | [testing](recipes/testing/) |
 | Web API (axum) | [web-api](recipes/web-api/) |
+| Performance (measured on one machine; re-measure on yours) | [performance](recipes/performance/) |
 
-Not covered yet: ORM integration waits for `diesel-cubrid` to pass its live CRUD suite, and performance waits for measured results. Start a disposable database with [the environment guide](docs/ENVIRONMENT.md).
+Not covered yet: ORM integration waits for `diesel-cubrid` to pass its live CRUD suite. Start a disposable database with [the environment guide](docs/ENVIRONMENT.md).
 
 Recipes for diagnostics, schema extraction and comparison, SQL static analysis and CI/CD checks are added only after the corresponding tool has a released, verified version.
 

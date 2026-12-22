@@ -19,6 +19,7 @@ Status: development-only recipes, live-checked in CI. Each recipe's README recor
 | Web API | Verified 2026-12-22 on CUBRID 11.4.7 (11.4.7.1995-f39ab8c), `cubrid-rs` `f88e858` | Pooled async client and error handling recipes |
 | ORM integration | Not started | `diesel-cubrid` live CRUD suite passing and installable |
 | Configuration, testing | Verified 2026-12-22 on CUBRID 11.4.7 (11.4.7.1995-f39ab8c), `cubrid-rs` `f88e858` | Options accepted by the driver; skipped live tests never reported as passes |
+| Performance | Measured 2026-12-22 on CUBRID 11.4.7 (11.4.7.1995-f39ab8c), `cubrid-rs` `f88e858`, one machine; raw CSV in [`recipes/performance/results`](../recipes/performance/results/) | Method, hardware and command published with the raw results |
 | Operational-tool recipes | Planned only, see [the roadmap](../ROADMAP.md#operational-tool-recipes-planned-not-available) | Released, verified tools |
 
 Record each recipe's verification date, server build and driver revision next to its entry once it exists. A change that raises a recipe's Rust floor or driver revision is documented with the last working combination.
