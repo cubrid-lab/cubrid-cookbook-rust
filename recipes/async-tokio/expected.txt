@@ -1,0 +1,16 @@
+server version: 11.4.7.1995
+autocommit: true
+created table
+inserted 2 rows
+columns: id, name
+row: id=1 name=Ada
+row: id=2 name=NULL
+committed id 3; other session sees 3 rows
+inserted id 4 without commit; this session sees 4 rows, other session sees 3 rows
+rolled back id 4; this session sees 3 rows, other session sees 3 rows
+tokio timeout: the query was cancelled after 500 ms
+after the timeout: client closed = true
+next call on that client: connection closed
+DSN timeout of 1 s: I/O error: CAS request timed out
+after the deadline: client closed = true
+a new client works: true
