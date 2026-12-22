@@ -41,6 +41,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "cookbook-prepared-statements"
+version = "0.0.0"
+dependencies = [
+ "cubrid-client",
+ "cubrid-protocol",
+]
+
+[[package]]
 name = "cookbook-sync-queries"
 version = "0.0.0"
 dependencies = [

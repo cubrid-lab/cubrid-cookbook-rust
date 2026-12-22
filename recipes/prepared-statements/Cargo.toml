@@ -1,0 +1,14 @@
+[package]
+name = "cookbook-prepared-statements"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+description = "CUBRID cookbook: prepared statements with cubrid-client: reuse, server-side binding, ownership and close"
+license = "MIT"
+
+# Development-only: cubrid-rs is not on crates.io yet, so this recipe pins one
+# full driver revision (docs/adr/0001-driver-dependency-form.md).
+[dependencies]
+cubrid-client = { git = "https://github.com/cubrid-lab/cubrid-rs", rev = "f88e858521361bf72849a9de1768ad156d4796d0" }
+cubrid-protocol = { git = "https://github.com/cubrid-lab/cubrid-rs", rev = "f88e858521361bf72849a9de1768ad156d4796d0" }
