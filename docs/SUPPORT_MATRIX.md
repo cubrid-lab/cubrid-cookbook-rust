@@ -6,7 +6,7 @@ Status: development-only recipes, live-checked in CI. Each recipe's README recor
 |---|---|---|
 | CUBRID server | 11.4 first; other versions only after a recipe runs on them | 11.4.7 (11.4.7.1995-f39ab8c) locally; `cubrid/cubrid:11.4` in CI |
 | Driver | `cubrid-rs` crates (unpublished; one pinned full git revision during development, see [decision 0001](adr/0001-driver-dependency-form.md)) | `f88e858521361bf72849a9de1768ad156d4796d0` |
-| Rust | the highest floor among each recipe's dependencies, confirmed by building | 1.85 (builds; 1.84 refused by the driver's `rust-version`) |
+| Rust | the highest floor among each recipe's dependencies, confirmed by building | 1.85, built for every recipe with fresh dependency resolution by the `Build on the Rust floor` CI job; 1.84 refused by the driver's `rust-version` |
 
 | Topic | State | Gate before it ships |
 |---|---|---|

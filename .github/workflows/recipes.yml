@@ -36,6 +36,27 @@ jobs:
             scripts/copy-out-build.sh "$(dirname "$manifest")"
           done
 
+  floor:
+    name: Build on the Rust floor
+    runs-on: ubuntu-latest
+    env:
+      # Keep in step with the Rust row of docs/SUPPORT_MATRIX.md.
+      RUST_FLOOR: "1.85"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the floor toolchain
+        run: |
+          rustup toolchain install "$RUST_FLOOR" --profile minimal
+          rustup default "$RUST_FLOOR"
+          rustc --version
+      - name: Build each recipe outside the repository with fresh resolution
+        run: |
+          for manifest in recipes/*/Cargo.toml; do
+            scripts/copy-out-build.sh "$(dirname "$manifest")"
+          done
+
   live:
     name: Live check on CUBRID 11.4
     runs-on: ubuntu-latest
