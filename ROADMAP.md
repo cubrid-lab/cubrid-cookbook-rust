@@ -27,4 +27,17 @@ Each row is one independently scoped work item. Keys are planning references; th
 
 Release decisions belong to this repository. Select a small verified slice per 0.x release. A topic appears in the README only after its recipe has passed live verification on CUBRID 11.4 with a recorded driver revision. Operational-tool recipes wait for released, verified tools.
 
+## Operational-tool recipes (planned, not available)
+
+These are placeholders, not recipes. Nothing below can be used from this cookbook today, and none of it appears in the README until the prerequisite is met and a recipe passes live verification on CUBRID 11.4.
+
+| Planned recipe | Tool | Prerequisite before a recipe is written | State on 2026-12-22 |
+|---|---|---|---|
+| Database environment diagnostics | to be chosen | A diagnostics tool with a released version, verified against a disposable CUBRID 11.4 | No released tool |
+| Schema extraction and comparison | [cubrid-schema](https://github.com/cubrid-lab/cubrid-schema) | Its first tagged release, installable from a registry and verified on CUBRID 11.4 | No release tag |
+| SQL static analysis | [cubrid-sql-lint](https://github.com/cubrid-lab/cubrid-sql-lint) | Its first tagged release, installable from a registry and verified on CUBRID 11.4 | No release tag |
+| CI/CD integration | the tools above | At least one of them released, with a documented non-interactive entry point a workflow can run | Waiting on the rows above |
+
+When a prerequisite is met, open a work item for that recipe, record the tool version it ran with, and follow the [recipe contract](docs/ARCHITECTURE.md#recipe-contract).
+
 [Compatibility and verification](docs/SUPPORT_MATRIX.md)
