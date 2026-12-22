@@ -11,11 +11,17 @@ user="${COOKBOOK_USER:-cookbook}"
 password="${COOKBOOK_PASSWORD:-cookbook-local-only}"
 
 if docker container inspect "$name" >/dev/null 2>&1; then
-  echo "container '$name' already exists; run scripts/cubrid-down.sh first" >&2
+  if [[ "$(docker container inspect -f '{{index .Config.Labels "cookbook.managed"}}' "$name")" == "true" ]]; then
+    echo "container '$name' from an earlier run exists; run scripts/cubrid-down.sh first" >&2
+  else
+    echo "a container named '$name' exists and was not created by this script;" \
+      "set COOKBOOK_CONTAINER to another name" >&2
+  fi
   exit 1
 fi
 
 docker run --detach --name "$name" \
+  --label cookbook.managed=true \
   --publish "127.0.0.1:${port}:33000" \
   --env "CUBRID_DB=${db}" \
   --env "CUBRID_USER=${user}" \
