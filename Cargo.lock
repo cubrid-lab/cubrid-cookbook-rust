@@ -18,6 +18,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cookbook-connection-pooling"
+version = "0.0.0"
+dependencies = [
+ "cubrid-client",
+ "cubrid-pool",
+ "cubrid-protocol",
+ "tokio",
+]
+
+[[package]]
 name = "cookbook-crud"
 version = "0.0.0"
 dependencies = [
@@ -96,6 +106,17 @@ source = "git+https://github.com/cubrid-lab/cubrid-rs?rev=f88e858521361bf72849a9
 dependencies = [
  "cubrid-protocol",
  "thiserror",
+]
+
+[[package]]
+name = "cubrid-pool"
+version = "0.1.0"
+source = "git+https://github.com/cubrid-lab/cubrid-rs?rev=f88e858521361bf72849a9de1768ad156d4796d0#f88e858521361bf72849a9de1768ad156d4796d0"
+dependencies = [
+ "cubrid-client",
+ "cubrid-tokio",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]

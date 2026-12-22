@@ -1,0 +1,13 @@
+server version: 11.4.7.1995
+sync pool created: max 2, idle 1, active 0
+sync: borrowed two: max 2, idle 0, active 2
+sync: third get: pool exhausted: max 2 connections
+sync: borrower inserted 1 without commit; observer sees 0
+sync: both returned: max 2, idle 2, active 0; observer sees 0
+sync: next borrower: autocommit true, in transaction false, sees 0 rows
+sync: get after close: pool closed
+async pool created: max 2, idle 1, active 0
+async: third get: pool exhausted: max 2 connections
+async: returned one clean and one with an open transaction: max 2, idle 1, active 0
+async: observer sees ids [2]
+async: next borrower: autocommit true, in transaction false
