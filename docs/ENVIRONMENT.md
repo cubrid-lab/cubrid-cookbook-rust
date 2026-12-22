@@ -13,7 +13,7 @@ scripts/cubrid-wait.sh    # wait until SQL and the broker answer; prints the ser
 scripts/cubrid-down.sh    # remove the container and its data
 ```
 
-`cubrid-up.sh` refuses to reuse an existing container, so every run starts from an empty database. The first start of an image runs `createdb`; on a slow or cold machine this takes longer than later starts, which is why `cubrid-wait.sh` waits up to 300 seconds by default (`COOKBOOK_WAIT_SECONDS`). On a warm machine with the image pulled, readiness took about 10 seconds on CUBRID 11.4.7.
+`cubrid-up.sh` refuses to reuse an existing container, so every run starts from an empty database. It labels its container `cookbook.managed=true`, and `cubrid-down.sh` removes only a container with that label: a container of the same name that something else created is left alone (choose another `COOKBOOK_CONTAINER`). The first start of an image runs `createdb`; on a slow or cold machine this takes longer than later starts, which is why `cubrid-wait.sh` waits up to 300 seconds by default (`COOKBOOK_WAIT_SECONDS`). On a warm machine with the image pulled, readiness took about 10 seconds on CUBRID 11.4.7.
 
 The equivalent commands without the scripts:
 
