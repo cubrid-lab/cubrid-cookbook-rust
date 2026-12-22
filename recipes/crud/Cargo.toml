@@ -1,0 +1,14 @@
+[package]
+name = "cookbook-crud"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.77"
+publish = false
+description = "CUBRID cookbook: create, read, update and delete with affected rows and generated ids"
+license = "MIT"
+
+# Development-only: cubrid-rs is not on crates.io yet, so this recipe pins one
+# full driver revision (docs/adr/0001-driver-dependency-form.md).
+[dependencies]
+cubrid-client = { git = "https://github.com/cubrid-lab/cubrid-rs", rev = "f2feed108a4734f404da9a732635b2aace292aaa" }
+cubrid-protocol = { git = "https://github.com/cubrid-lab/cubrid-rs", rev = "f2feed108a4734f404da9a732635b2aace292aaa" }

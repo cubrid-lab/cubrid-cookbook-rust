@@ -6,3 +6,4 @@ Each recipe is a self-contained crate in its own directory; see [the environment
 |---|---|---|
 | [getting-started](getting-started/) | Connect, parameterized insert, read rows with NULL, commit and rollback seen from a second session | `Recipes` workflow, live check on CUBRID 11.4 |
 | [sync-queries](sync-queries/) | `query` vs `execute`, columns by name, value conversion with errors, NULL, empty and large results | `Recipes` workflow, live check on CUBRID 11.4 |
+| [crud](crud/) | Insert, select, update, delete, affected rows and the generated id on the inserting session | `Recipes` workflow, live check on CUBRID 11.4 |
