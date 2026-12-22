@@ -1,0 +1,16 @@
+server version: 11.4.7.1995
+malformed connection string: rejected by the driver - invalid connection string (message withheld)
+nothing listening on the port: transport (ConnectionRefused) - I/O error: Connection refused (os error 111)
+wrong password: server error -171 - Incorrect or missing password.
+unknown database: server error -677
+duplicate key: server error -670 - Operation would have caused one or more unique constraint violations.
+NULL in a NOT NULL column: server error -631 - SQL statement violated NOT NULL constraint.
+syntax error: server error -493 - Syntax: Syntax error: unexpected END OF STATEMENT.
+unknown table: server error -493 - Syntax: Unknown class "cookbook.cookbook_error_handling_no_such_table".
+wrong parameter count: rejected by the driver - protocol error: invalid packet: statement has 2 parameter(s) but 1 were supplied
+after those errors the session still works: true
+slow insert past the deadline: transport (TimedOut) - I/O error: CAS request timed out
+same client afterwards: client closed - connection closed
+checked afterwards: the timed-out insert committed Long(1) row
+read lost its session: transport (TimedOut) - I/O error: CAS request timed out
+read retried on a fresh connection: 2 rows
