@@ -1,0 +1,64 @@
+name: Recipes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recipes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, lint and copy-out
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+          rustc --version
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Build each recipe outside the repository
+        run: |
+          for manifest in recipes/*/Cargo.toml; do
+            scripts/copy-out-build.sh "$(dirname "$manifest")"
+          done
+
+  live:
+    name: Live check on CUBRID 11.4
+    runs-on: ubuntu-latest
+    needs: build
+    env:
+      CUBRID_DSN: cubrid://cookbook:cookbook-local-only@127.0.0.1:33000/cookbook
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+      - name: Build recipes
+        run: cargo build --workspace --locked
+      - name: Start disposable CUBRID 11.4 (localhost only)
+        run: scripts/cubrid-up.sh
+      - name: Wait for CUBRID and print the server build
+        run: scripts/cubrid-wait.sh
+      - name: Run every recipe's live check
+        run: scripts/check-recipes.sh
+      - name: Remove the database
+        if: always()
+        run: scripts/cubrid-down.sh

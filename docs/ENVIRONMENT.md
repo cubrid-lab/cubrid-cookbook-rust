@@ -61,3 +61,7 @@ recipes/<topic>/
 ## Tables a recipe may touch
 
 A recipe creates every table it uses and drops it before it exits, also on failure where the connection still works. Table names start with `cookbook_<topic>_` (hyphens become underscores) and end with a suffix unique to the run, such as the process id, so two runs against the same database cannot touch each other's tables. A recipe never reads or writes a table it did not create, never uses the `dba` account and never assumes a sample database such as `demodb`.
+
+## Live checks
+
+`scripts/check-recipe.sh recipes/<topic>` runs one recipe against `CUBRID_DSN` and compares its output with `expected.txt`; only the `server version:` line may differ. `scripts/check-recipes.sh` runs every recipe and fails when there are no recipes, a recipe has no `expected.txt`, `CUBRID_DSN` is unset or any check fails: a skipped check is never reported as a pass. Each check prints the `cubrid-rs` revision from the recipe's manifest and the server version the recipe reported. The `Recipes` workflow runs these on every pull request and push to `main`, with read-only permissions and the database bound to `127.0.0.1`.
