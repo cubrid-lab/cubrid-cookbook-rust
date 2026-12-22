@@ -1,0 +1,41 @@
+scenario,repetition,units,elapsed_ms
+"insert, autocommit per row",1,2000,6047.8
+"insert, autocommit per row",2,2000,5947.4
+"insert, autocommit per row",3,2000,5466.5
+"insert, autocommit per row",4,2000,5071.4
+"insert, autocommit per row",5,2000,5144.5
+"insert, one transaction",1,2000,2658.6
+"insert, one transaction",2,2000,2589.1
+"insert, one transaction",3,2000,2905.6
+"insert, one transaction",4,2000,2855.6
+"insert, one transaction",5,2000,2853.5
+"insert, prepared once, one transaction",1,2000,828.0
+"insert, prepared once, one transaction",2,2000,944.9
+"insert, prepared once, one transaction",3,2000,1034.9
+"insert, prepared once, one transaction",4,2000,935.5
+"insert, prepared once, one transaction",5,2000,934.3
+"insert, commit every 100",1,2000,2790.0
+"insert, commit every 100",2,2000,2635.5
+"insert, commit every 100",3,2000,2845.3
+"insert, commit every 100",4,2000,2889.3
+"insert, commit every 100",5,2000,3111.5
+"insert, 50 rows per statement, one transaction",1,2000,129.0
+"insert, 50 rows per statement, one transaction",2,2000,135.5
+"insert, 50 rows per statement, one transaction",3,2000,138.1
+"insert, 50 rows per statement, one transaction",4,2000,132.6
+"insert, 50 rows per statement, one transaction",5,2000,145.1
+"connect, ping, close per operation",1,200,559.0
+"connect, ping, close per operation",2,200,522.6
+"connect, ping, close per operation",3,200,488.6
+"connect, ping, close per operation",4,200,550.0
+"connect, ping, close per operation",5,200,535.2
+"pool get, ping, return per operation",1,200,25.4
+"pool get, ping, return per operation",2,200,21.1
+"pool get, ping, return per operation",3,200,20.5
+"pool get, ping, return per operation",4,200,17.0
+"pool get, ping, return per operation",5,200,21.9
+"read all rows with one query",1,10000,18.1
+"read all rows with one query",2,10000,21.2
+"read all rows with one query",3,10000,22.7
+"read all rows with one query",4,10000,18.5
+"read all rows with one query",5,10000,24.0

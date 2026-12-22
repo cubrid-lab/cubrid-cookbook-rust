@@ -1,0 +1,9 @@
+server version: 11.4.7.1995
+insert, autocommit per row: 200 done
+insert, one transaction: 200 done
+insert, prepared once, one transaction: 200 done
+insert, commit every 100: 200 done
+insert, 50 rows per statement, one transaction: 200 done
+connect, ping, close per operation: 20 done
+pool get, ping, return per operation: 20 done
+read all rows with one query: 1000 done

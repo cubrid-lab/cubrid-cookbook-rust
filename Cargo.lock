@@ -134,6 +134,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cookbook-performance"
+version = "0.0.0"
+dependencies = [
+ "cubrid-client",
+ "cubrid-pool",
+ "cubrid-protocol",
+]
+
+[[package]]
 name = "cookbook-prepared-statements"
 version = "0.0.0"
 dependencies = [
