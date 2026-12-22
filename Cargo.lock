@@ -49,6 +49,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "cookbook-testing"
+version = "0.0.0"
+dependencies = [
+ "cubrid-client",
+ "cubrid-protocol",
+]
+
+[[package]]
 name = "cubrid-client"
 version = "0.1.0"
 source = "git+https://github.com/cubrid-lab/cubrid-rs?rev=f2feed108a4734f404da9a732635b2aace292aaa#f2feed108a4734f404da9a732635b2aace292aaa"

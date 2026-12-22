@@ -59,6 +59,10 @@ jobs:
         run: scripts/cubrid-wait.sh
       - name: Run every recipe's live check
         run: scripts/check-recipes.sh
+      - name: Testing recipe, unit and live tests
+        run: |
+          cargo test --locked --manifest-path recipes/testing/Cargo.toml
+          cargo test --locked --manifest-path recipes/testing/Cargo.toml -- --include-ignored
       - name: Remove the database
         if: always()
         run: scripts/cubrid-down.sh
