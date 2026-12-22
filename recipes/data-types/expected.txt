@@ -1,0 +1,29 @@
+server version: 11.4.7.1995
+SMALLINT               verified     Short(-32768)
+INTEGER                verified     Int(2147483647)
+BIGINT                 verified     Long(-9223372036854775808)
+FLOAT                  verified     Float(1.5)
+DOUBLE                 verified     Double(0.1)
+VARCHAR(20)            verified     String("plain ASCII")
+VARCHAR(20)            verified     String("it's 'quoted'")
+VARCHAR(20)            verified     String("한글 äöü")
+STRING                 verified     String("")
+CHAR(5)                differs      sent String("ab") got String("ab   ")
+BIT VARYING(64)        verified     Bytes([0, 255, 16])
+BIT VARYING(64)        differs      sent Bytes([]) got Null
+DATE                   verified     Date { year: 2026, month: 12, day: 22 }
+TIME                   verified     Time { hour: 23, minute: 59, second: 58 }
+TIMESTAMP              verified     Timestamp { year: 2026, month: 12, day: 22, hour: 9, minute: 30, second: 0 }
+DATETIME               verified     Datetime { year: 2026, month: 12, day: 22, hour: 9, minute: 30, second: 0, ms: 123 }
+NUMERIC(20,4)          represented  String("12345678901234.5678")
+MONETARY               represented  Double(12.34)
+ENUM('red', 'green')   represented  String("green")
+SET(INTEGER)           no variant   got Int(134217728)
+MULTISET(INTEGER)      no variant   got Int(134217728)
+LIST(VARCHAR(10))      no variant   got String("\u{2}\0\0\0\u{2}\0\0\0\u{2}b\0\0\0\0\u{2}a")
+JSON                   represented  String("{\"a\":[1,2]}")
+TIMESTAMPTZ            unsupported  read failed: protocol error: unsupported data type: 29
+DATETIMELTZ            unsupported  read failed: protocol error: unsupported data type: 32
+NCHAR VARYING(10)      represented  String("abc")
+BLOB                   wrong value  expected Bytes([202, 254]) got Bytes(<more than 16 bytes>)
+CLOB                   wrong value  expected String("long text") got Bytes(<more than 16 bytes>)
