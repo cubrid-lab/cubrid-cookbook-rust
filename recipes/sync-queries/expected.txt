@@ -1,0 +1,15 @@
+server version: 11.4.7.1995
+execute INSERT: 3 rows affected
+execute UPDATE: 2 rows affected (the NULL score is not updated)
+execute SELECT: returns 3, the row count, and no rows
+column: id Int
+column: name String
+column: score Int
+row: id=1 name=Ada score=91
+row: id=2 name=Grace score=NULL
+row: id=3 name=Linus score=76
+conversion error: column name: expected an integer, got String
+conversion error: column score: NULL where a value is required
+empty result: 0 rows, is_empty=true, columns: id, name
+COUNT(*), SUM(id), AVG(score) come back as: Long, Int, Double
+large result: 2500 rows, server total 2500, sum of ids 3126250 (expected 3126250)
