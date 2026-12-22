@@ -1,0 +1,15 @@
+[package]
+name = "cookbook-async-tokio"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+description = "CUBRID cookbook: the async Tokio client, the same scenario as getting-started, and verified timeout behavior"
+license = "MIT"
+
+# Development-only: cubrid-rs is not on crates.io yet, so this recipe pins one
+# full driver revision (docs/adr/0001-driver-dependency-form.md).
+[dependencies]
+cubrid-tokio = { git = "https://github.com/cubrid-lab/cubrid-rs", rev = "f88e858521361bf72849a9de1768ad156d4796d0" }
+cubrid-protocol = { git = "https://github.com/cubrid-lab/cubrid-rs", rev = "f88e858521361bf72849a9de1768ad156d4796d0" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
