@@ -16,4 +16,4 @@ Recipes for diagnostics, schema extraction and comparison, SQL static analysis a
 
 Planned topics are not features. A topic whose driver capability is unverified (for example server-side parameter binding, LOB or async cancellation) is documented with its actual status, or omitted.
 
-[Requirements](PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Development sequence](ROADMAP.md) · [Compatibility](docs/SUPPORT_MATRIX.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Production checklist](docs/PRODUCTION_CHECKLIST.md) · [Requirements](PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Development sequence](ROADMAP.md) · [Compatibility](docs/SUPPORT_MATRIX.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
