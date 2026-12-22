@@ -1,0 +1,21 @@
+server version: 11.4.7.1995
+create: table ready
+insert: 1 row, generated id 1
+other session inserted id 2; this session's last id is still 1
+insert: 1 row, generated id 3
+insert: 3 rows in one statement, last id reports 4
+select: 6 rows
+  id=1 done=0 title=write the recipe
+  id=2 done=0 title=inserted by another session
+  id=3 done=0 title=review it
+  id=4 done=0 title=ship it
+  id=5 done=0 title=it's done
+  id=6 done=0 title=tell people
+update: 2 rows affected
+update of a missing id: 0 rows affected
+delete: 2 rows affected
+after delete: 4 rows
+  id=3 done=0 title=review it
+  id=4 done=0 title=ship it
+  id=5 done=0 title=it's done
+  id=6 done=0 title=tell people
