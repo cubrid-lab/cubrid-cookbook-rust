@@ -1,0 +1,13 @@
+server version: 11.4.7.1995
+prepared INSERT with 3 parameters
+executed it 4 times
+id 1: name=String("plain") payload=Bytes([1, 2])
+id 2: name=String("it's 'quoted'") payload=Bytes([0, 255])
+id 3: name=String("a ? is not a placeholder here") payload=Null
+id 4: name=Null payload=Bytes([127])
+wrong parameter count refused: protocol error: invalid packet: statement has 3 parameter(s) but 1 were supplied
+empty byte string refused: protocol error: invalid packet: parameter 3 is an empty byte string, which the server would read as NULL
+another session refused: protocol error: invalid packet: statement was prepared on a different client session
+closed INSERT twice without error
+closed statement refused: connection closed
+rows in table: Long(4)
