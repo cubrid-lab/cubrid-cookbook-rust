@@ -8,7 +8,7 @@ if [[ $# -ne 1 || ! -f "$1/Cargo.toml" ]]; then
   exit 2
 fi
 
-src="$(cd "$1" && pwd)"
+src="$(cd "$1" && pwd -P)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
