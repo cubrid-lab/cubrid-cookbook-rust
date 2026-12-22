@@ -1,0 +1,7 @@
+server version: 11.4.7.1995
+insert: 1 row with a 200000 byte BLOB and a 160000 character CLOB
+direct read: BLOB is the content: false, CLOB is the content: false
+direct read: BLOB comes back as Bytes, CLOB comes back as Bytes
+BLOB_TO_BIT: 200000 bytes, equal to what was written: true
+CLOB_TO_CHAR: 160000 characters, equal to what was written: true
+NULL LOB: Null and Null
