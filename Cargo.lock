@@ -18,6 +18,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "cookbook-configuration"
+version = "0.0.0"
+dependencies = [
+ "cubrid-client",
+ "cubrid-protocol",
+]
+
+[[package]]
 name = "cookbook-connection-pooling"
 version = "0.0.0"
 dependencies = [
