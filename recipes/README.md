@@ -4,4 +4,4 @@ Each recipe is a self-contained crate in its own directory; see [the environment
 
 | Recipe | What it shows | Live verification |
 |---|---|---|
-| [getting-started](getting-started/) | Connect, parameterized insert, read rows with NULL, commit and rollback seen from a second session | Run by hand on 2026-12-22; CI check pending (#4) |
+| [getting-started](getting-started/) | Connect, parameterized insert, read rows with NULL, commit and rollback seen from a second session | `Recipes` workflow, live check on CUBRID 11.4 |
