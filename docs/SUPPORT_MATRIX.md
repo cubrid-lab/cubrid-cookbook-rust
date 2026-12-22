@@ -5,7 +5,7 @@ Status: planned. Verified recipes, CUBRID versions, Rust versions and driver rev
 | Dimension | Target | Verified |
 |---|---|---|
 | CUBRID server | 11.4 first; other versions only after a recipe runs on them | No |
-| Driver | `cubrid-rs` crates (unpublished; pinned git revision during development) | No |
+| Driver | `cubrid-rs` crates (unpublished; one pinned full git revision during development, see [decision 0001](adr/0001-driver-dependency-form.md)) | No |
 | Rust | the highest floor among each recipe's dependencies, confirmed by building | No |
 
 | Topic | State | Gate before it ships |
