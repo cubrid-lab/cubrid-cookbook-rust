@@ -11,3 +11,4 @@ Each recipe is a self-contained crate in its own directory; see [the environment
 | [lob](lob/) | Native LOB reads are unsupported (locator returned); writing via parameters and reading via `BLOB_TO_BIT`/`CLOB_TO_CHAR` works | `Recipes` workflow, live check on CUBRID 11.4 |
 | [testing](testing/) | Unit tests without a server, ignored-by-default live tests that fail without `CUBRID_DSN`, unique tables, cleanup on failure | `Recipes` workflow: live check plus both test modes |
 | [prepared-statements](prepared-statements/) | Prepare once and run many with server-side binding; wrong count, empty bytes, other session and closed statement refused | `Recipes` workflow, live check on CUBRID 11.4 |
+| [transactions](transactions/) | Commit, rollback, close/drop with an open transaction, a rollback guard for early return and panic, READ COMMITTED vs REPEATABLE READ, all seen from a second session | `Recipes` workflow, live check on CUBRID 11.4 |
