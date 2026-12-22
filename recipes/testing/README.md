@@ -62,10 +62,10 @@ This is the snippet the cookbook's own `Recipes` workflow runs, in the job that 
 
 | | |
 |---|---|
-| Date | 2026-12-22 |
-| Driver | `cubrid-rs` revision `f2feed108a4734f404da9a732635b2aace292aaa` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
+| Date | 2026-12-22 (re-verified on the new driver revision) |
+| Driver | `cubrid-rs` revision `f88e858521361bf72849a9de1768ad156d4796d0` (`cubrid-client`, `cubrid-protocol` 0.1.0) |
 | Server | CUBRID 11.4.7 (11.4.7.1995-f39ab8c), image `cubrid/cubrid:11.4` |
-| Rust | built and tested with 1.97.0; lowest that builds: 1.77 |
+| Rust | built and tested with 1.97.0; lowest that builds: 1.85 (the driver declares `rust-version = "1.85"`) |
 | OS | Linux x86_64, Docker 29.10.1 |
 
 ## Driver behaviors relied on
