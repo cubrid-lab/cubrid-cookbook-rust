@@ -9,3 +9,4 @@ Each recipe is a self-contained crate in its own directory; see [the environment
 | [crud](crud/) | Insert, select, update, delete, affected rows and the generated id on the inserting session | `Recipes` workflow, live check on CUBRID 11.4 |
 | [data-types](data-types/) | Round trip of each CUBRID type with a verified / represented / unsupported verdict | `Recipes` workflow, live check on CUBRID 11.4 |
 | [lob](lob/) | Native LOB reads are unsupported (locator returned); writing via parameters and reading via `BLOB_TO_BIT`/`CLOB_TO_CHAR` works | `Recipes` workflow, live check on CUBRID 11.4 |
+| [testing](testing/) | Unit tests without a server, ignored-by-default live tests that fail without `CUBRID_DSN`, unique tables, cleanup on failure | `Recipes` workflow: live check plus both test modes |
