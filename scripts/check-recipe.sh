@@ -20,7 +20,9 @@ if [[ ! -f "$dir/expected.txt" ]]; then
   exit 1
 fi
 
-revs="$(grep -o 'rev = "[0-9a-f]*"' "$dir/Cargo.toml" | sort -u | sed 's/rev = //; s/"//g' | tr '\n' ' ')"
+# Accept any TOML spacing and either quote style; a manifest without a pin prints "none".
+revs="$( { grep -oE "rev[[:space:]]*=[[:space:]]*[\"'][0-9a-f]+[\"']" "$dir/Cargo.toml" || true; } \
+  | grep -oE '[0-9a-f]{7,}' | sort -u | tr '\n' ' ' || true)"
 echo "== $topic: cubrid-rs revision ${revs:-none}"
 
 actual="$(mktemp)"
@@ -31,7 +33,10 @@ if ! cargo run --quiet --manifest-path "$dir/Cargo.toml" >"$actual"; then
   exit 1
 fi
 
-grep -m1 '^server version: ' "$actual" || true
+if ! grep -m1 '^server version: ' "$actual"; then
+  echo "FAIL $topic: output has no 'server version:' line, so the server build is not logged" >&2
+  exit 1
+fi
 normalize() { sed -E 's/^(server version: ).*/\1<server build>/' "$1"; }
 if ! diff -u <(normalize "$dir/expected.txt") <(normalize "$actual"); then
   echo "FAIL $topic: output differs from expected.txt" >&2
