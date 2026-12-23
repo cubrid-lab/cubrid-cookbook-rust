@@ -56,12 +56,12 @@ Found while writing these recipes, at `cubrid-rs` revision `f88e858521361bf72849
 
 | Limitation | Shown in | Tracking issue |
 |---|---|---|
-| `SET`, `MULTISET` and `LIST` columns decode incorrectly; `Value` has no collection variant | [data-types](../recipes/data-types/) | not filed yet |
-| `TIMESTAMPTZ` and `DATETIMELTZ` cannot be read (`unsupported data type` 29, 32) | [data-types](../recipes/data-types/) | not filed yet |
-| No LOB API; a direct `BLOB`/`CLOB` read returns the locator, not the content | [lob](../recipes/lob/) | not filed yet |
-| `ColumnMetaData::is_nullable` is the reverse of the schema | [sync-queries](../recipes/sync-queries/) | not filed yet |
-| `Dsn::parse` errors quote the input, password included; `Dsn` and `PoolConfig` print the password in `Debug` | [configuration](../recipes/configuration/) | not filed yet |
-| Unknown DSN options are ignored silently; `autocommit` values other than `true`, `1`, `yes` turn it off | [configuration](../recipes/configuration/) | not filed yet |
+| `SET`, `MULTISET` and `LIST` columns decode incorrectly; `Value` has no collection variant | [data-types](../recipes/data-types/) | [cubrid-rs#99](https://github.com/cubrid-lab/cubrid-rs/issues/99) |
+| `TIMESTAMPTZ` and `DATETIMELTZ` cannot be read (`unsupported data type` 29, 32) | [data-types](../recipes/data-types/) | [cubrid-rs#104](https://github.com/cubrid-lab/cubrid-rs/issues/104) |
+| No LOB API; a direct `BLOB`/`CLOB` read returns the locator, not the content | [lob](../recipes/lob/) | [cubrid-rs#99](https://github.com/cubrid-lab/cubrid-rs/issues/99) |
+| `ColumnMetaData::is_nullable` is the reverse of the schema | [sync-queries](../recipes/sync-queries/) | [cubrid-rs#105](https://github.com/cubrid-lab/cubrid-rs/issues/105) |
+| `Dsn::parse` errors quote the input, password included; `Dsn` and `PoolConfig` print the password in `Debug` | [configuration](../recipes/configuration/) | [cubrid-rs#106](https://github.com/cubrid-lab/cubrid-rs/issues/106) |
+| Unknown DSN options are ignored silently; `autocommit` values other than `true`, `1`, `yes` turn it off | [configuration](../recipes/configuration/) | [cubrid-rs#107](https://github.com/cubrid-lab/cubrid-rs/issues/107) |
 | No TLS | [configuration](../recipes/configuration/) | [cubrid-rs#75](https://github.com/cubrid-lab/cubrid-rs/issues/75) |
 | A closed `Statement` reports `connection closed` while the connection is open | [prepared-statements](../recipes/prepared-statements/) | not filed yet |
-| `GET TRANSACTION ISOLATION LEVEL` returns no rows | [transactions](../recipes/transactions/) | not filed yet |
+| `GET TRANSACTION ISOLATION LEVEL` returns no rows | [transactions](../recipes/transactions/) | [cubrid-rs#108](https://github.com/cubrid-lab/cubrid-rs/issues/108) |

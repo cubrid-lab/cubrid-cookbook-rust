@@ -50,4 +50,4 @@ NULL LOB: Null and Null
 
 - A `Bytes`/`String` parameter can be inserted into a `BLOB`/`CLOB` column (bound on the server at this revision, [cubrid-rs#73](https://github.com/cubrid-lab/cubrid-rs/issues/73)).
 - `BLOB_TO_BIT` and `CLOB_TO_CHAR` results come back as `Bytes` and `String`.
-- The missing LOB read API and the locator returned for direct reads need a `cubrid-rs` issue; the data types recipe shows the same result in its table.
+- The missing LOB read API and the locator returned for direct reads are tracked in [cubrid-rs#99](https://github.com/cubrid-lab/cubrid-rs/issues/99); the data types recipe shows the same result in its table.

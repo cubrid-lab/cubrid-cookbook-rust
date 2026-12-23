@@ -56,5 +56,5 @@ REPEATABLE READ: A counted 4, B committed 10, A counted 4; after commit A counts
 
 - `set_auto_commit`, `commit`, `rollback`, `in_transaction` and `close` at the pinned revision. Two-session visibility is also covered by the driver's own live tests ([cubrid-rs#52](https://github.com/cubrid-lab/cubrid-rs/issues/52)).
 - `Drop` for `Client` closes the session.
-- `SET TRANSACTION ISOLATION LEVEL` passes through as ordinary SQL. `GET TRANSACTION ISOLATION LEVEL` returns no rows through this driver, so the default was read from the server configuration instead.
+- `SET TRANSACTION ISOLATION LEVEL` passes through as ordinary SQL. `GET TRANSACTION ISOLATION LEVEL` returns no rows through this driver ([cubrid-rs#108](https://github.com/cubrid-lab/cubrid-rs/issues/108)), so the default was read from the server configuration instead.
 - Pooled connections are covered separately: the pool resets or discards sessions with open transactions ([cubrid-rs#61](https://github.com/cubrid-lab/cubrid-rs/issues/61)); see the pooling work item (#10).
