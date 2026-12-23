@@ -86,4 +86,4 @@ The driver's own README lists collections as `Vec<Value>` and `BLOB`/`CLOB` as `
 ## Driver behaviors relied on
 
 - Parameters are bound on the server ([cubrid-rs#73](https://github.com/cubrid-lab/cubrid-rs/issues/73)); an empty `Bytes` parameter is refused with `parameter N is an empty byte string`.
-- Gaps found here that still need `cubrid-rs` issues: collection decoding, the timezone types and LOB content.
+- Gaps found here are tracked in `cubrid-rs`: collection decoding and LOB content in [cubrid-rs#99](https://github.com/cubrid-lab/cubrid-rs/issues/99), the timezone types in [cubrid-rs#104](https://github.com/cubrid-lab/cubrid-rs/issues/104).

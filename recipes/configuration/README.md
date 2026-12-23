@@ -77,4 +77,4 @@ Any other option is **ignored without an error**: a typo such as `timout=5` leav
 
 - `Dsn::parse` as read in the pinned source and checked above: defaults, the `autocommit` and `timeout` options, ignored unknown options, percent-decoding of user and password.
 - Connecting with a `Dsn` built field by field.
-- The silent handling of unknown options and of `autocommit` values other than `true`/`1`/`yes`, and the `Debug` output of `Dsn` and `PoolConfig`, are worth raising on the driver side.
+- The silent handling of unknown options and of `autocommit` values other than `true`/`1`/`yes` is tracked in [cubrid-rs#107](https://github.com/cubrid-lab/cubrid-rs/issues/107); the password in `Debug` output and parse errors in [cubrid-rs#106](https://github.com/cubrid-lab/cubrid-rs/issues/106).

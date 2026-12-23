@@ -61,4 +61,4 @@ large result: 2500 rows, server total 2500, sum of ids 3126250 (expected 3126250
 
 - `execute`, `query`, `QueryResult::{columns, rows, total_count, len, is_empty, column_names}` and the `Value` variants shown above, at the pinned revision.
 - `query` fetches every remaining row (`DEFAULT_FETCH_SIZE` is 100 at this revision).
-- **Not relied on:** `ColumnMetaData::is_nullable`. At this revision it reported `true` for a `PRIMARY KEY` column and a `NOT NULL` column and `false` for a nullable column, the reverse of the schema, so the recipe does not print or use it. This needs a `cubrid-rs` issue.
+- **Not relied on:** `ColumnMetaData::is_nullable`. At this revision it reported `true` for a `PRIMARY KEY` column and a `NOT NULL` column and `false` for a nullable column, the reverse of the schema, so the recipe does not print or use it. Tracked in [cubrid-rs#105](https://github.com/cubrid-lab/cubrid-rs/issues/105).
