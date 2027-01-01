@@ -19,6 +19,12 @@ unexport SQL
 # same name, cubrid-up.sh stops with an explanation.
 try: ## Start CUBRID in Docker, wait until it answers and run a first query
 	@if [ "$$(docker container inspect -f '{{index .Config.Labels "cookbook.managed"}}' "$$COOKBOOK_CONTAINER" 2>/dev/null)" = true ]; then \
+		port="$$(docker container inspect -f '{{with index .HostConfig.PortBindings "33000/tcp"}}{{(index . 0).HostPort}}{{end}}' "$$COOKBOOK_CONTAINER")"; \
+		if [ "$$port" != "$$COOKBOOK_PORT" ]; then \
+			echo "'$$COOKBOOK_CONTAINER' was created for port $$port. Use CUBRID_TEST_PORT=$$port," >&2; \
+			echo "or delete it and its data with scripts/cubrid-down.sh and run make try again." >&2; \
+			exit 1; \
+		fi; \
 		docker start "$$COOKBOOK_CONTAINER" >/dev/null; \
 	else scripts/cubrid-up.sh; fi
 	@scripts/cubrid-wait.sh
@@ -32,4 +38,7 @@ else
 endif
 
 docker-down: ## Stop CUBRID and keep the data (scripts/cubrid-down.sh deletes it)
+	@if [ "$$(docker container inspect -f '{{index .Config.Labels "cookbook.managed"}}' "$$COOKBOOK_CONTAINER" 2>/dev/null)" != true ]; then \
+		echo "scripts/cubrid-up.sh did not create a container named '$$COOKBOOK_CONTAINER'; nothing stopped" >&2; exit 1; \
+	fi
 	docker stop "$$COOKBOOK_CONTAINER"
