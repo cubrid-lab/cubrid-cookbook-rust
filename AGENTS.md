@@ -29,6 +29,23 @@ Every recipe runs against a disposable CUBRID 11.4 database that the reader crea
 
 Apply the [organization PR review standard](https://github.com/cubrid-lab/.github/blob/main/docs/PR_REVIEW_STANDARD.md). Check the current head, applicable checks and outstanding reviews. Obtain independent review for published guidance, release notes and delivery workflows. Resolve review comments before merge.
 
+## Try it on a real CUBRID
+
+Before you change SQL, connections, types or transactions in a recipe, reproduce the current behavior on a real server. Run the same thing again after the change.
+
+```bash
+scripts/cubrid-up.sh
+scripts/cubrid-wait.sh
+docker exec cubrid-cookbook csql -u cookbook -p cookbook-local-only cookbook -c "SELECT VERSION()"
+```
+
+Use `csql` the same way, or run the recipe, to reproduce. [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) has the connection string.
+
+- Show the person you work with the command, the CUBRID version and both results, and suggest that they run it themselves.
+- If Docker is not available, say that this was not run. Offline tests do not replace it.
+- Changes to documentation only do not need it.
+- `scripts/cubrid-down.sh` deletes the database. Run it only for a container that you started.
+
 ## Human-led and bounded autonomous contributions
 
 Human-only and human-directed AI-assisted contributions are equally welcome under the existing unclaimed-work path; no agent tool or tool-specific reviewer is required.
