@@ -39,8 +39,9 @@ scripts/cubrid-wait.sh
 docker exec cubrid-cookbook csql -u cookbook -p cookbook-local-only cookbook -c "SELECT VERSION()"
 ```
 
-Use `csql` the same way, or run the recipe, to reproduce. [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) has the connection string.
+The last command uses the default container name; change it if you set `COOKBOOK_CONTAINER`. Reproduce by running the recipe, and use `csql` to look at the data. [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) has the connection string.
 
+- Start both runs from the same data: use tables of your own, and recreate them in between.
 - Show the person you work with the command, the CUBRID version and both results, and suggest that they run it themselves.
 - If Docker is not available, say that this was not run. Offline tests do not replace it.
 - Changes to documentation only do not need it.
