@@ -29,6 +29,24 @@ Every recipe runs against a disposable CUBRID 11.4 database that the reader crea
 
 Apply the [organization PR review standard](https://github.com/cubrid-lab/.github/blob/main/docs/PR_REVIEW_STANDARD.md). Check the current head, applicable checks and outstanding reviews. Obtain independent review for published guidance, release notes and delivery workflows. Resolve review comments before merge.
 
+## Try it on a real CUBRID
+
+Before you change SQL, connections, types or transactions in a recipe, reproduce the current behavior on a real server. Run the same thing again after the change.
+
+```bash
+make try                             # start CUBRID in Docker and wait for it
+make csql SQL="SELECT VERSION()"     # run one statement; without SQL it opens the shell
+```
+
+Reproduce by running the recipe, and use `make csql` to look at the data. [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) has the connection string.
+
+- If a command fails, for example because port 33000 is taken, stop and report it. Do not test another server instead.
+- Start both runs from the same data: use tables of your own, and recreate them in between. Check first which tables your run drops or rewrites, because the database may already hold the person's tables.
+- Show the person you work with the command, the CUBRID version and both results, and suggest that they run it themselves.
+- If Docker is not available, say that this was not run. Offline tests do not replace it.
+- Changes to documentation only do not need it.
+- When both runs are done, `make docker-down` stops CUBRID and keeps the data. If CUBRID was already running before you started, leave it running. Do not delete the container unless the person asks: the data may be theirs.
+
 ## Human-led and bounded autonomous contributions
 
 Human-only and human-directed AI-assisted contributions are equally welcome under the existing unclaimed-work path; no agent tool or tool-specific reviewer is required.
