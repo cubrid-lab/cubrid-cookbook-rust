@@ -34,18 +34,19 @@ Apply the [organization PR review standard](https://github.com/cubrid-lab/.githu
 Before you change SQL, connections, types or transactions in a recipe, reproduce the current behavior on a real server. Run the same thing again after the change.
 
 ```bash
-scripts/cubrid-up.sh
-scripts/cubrid-wait.sh
-docker exec cubrid-cookbook csql -u cookbook -p cookbook-local-only cookbook -c "SELECT VERSION()"
+make try                             # start CUBRID in Docker and wait for it
+make csql SQL="SELECT VERSION()"     # run one statement; without SQL it opens the shell
+make docker-down                     # stop it and keep the data
 ```
 
-The last command uses the default container name; change it if you set `COOKBOOK_CONTAINER`. Reproduce by running the recipe, and use `csql` to look at the data. [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) has the connection string.
+Reproduce by running the recipe, and use `make csql` to look at the data. [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) has the connection string.
 
+- If a command fails, for example because port 33000 is taken, stop and report it. Do not test another server instead.
 - Start both runs from the same data: use tables of your own, and recreate them in between.
 - Show the person you work with the command, the CUBRID version and both results, and suggest that they run it themselves.
 - If Docker is not available, say that this was not run. Offline tests do not replace it.
 - Changes to documentation only do not need it.
-- `scripts/cubrid-down.sh` deletes the database. Run it only for a container that you started.
+- Do not delete the container or its volumes unless the person asks: they may hold the person's data.
 
 ## Human-led and bounded autonomous contributions
 
