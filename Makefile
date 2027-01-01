@@ -9,9 +9,11 @@ COOKBOOK_USER ?= cookbook
 COOKBOOK_PASSWORD ?= cookbook-local-only
 export COOKBOOK_PORT COOKBOOK_CONTAINER COOKBOOK_DB COOKBOOK_USER COOKBOOK_PASSWORD
 CSQL_ARGS = csql -u "$$COOKBOOK_USER" -p "$$COOKBOOK_PASSWORD" "$$COOKBOOK_DB"
-CSQL = docker exec "$$COOKBOOK_CONTAINER" $(CSQL_ARGS)
-# $(value) passes SQL on as typed; otherwise Make would expand a "$" in the statement.
+CSQL = docker exec --user cubrid "$$COOKBOOK_CONTAINER" $(CSQL_ARGS)
+# Pass SQL on as typed: without $(value) and unexport, Make would expand "$(...)" in the
+# statement and could run it as a command on this machine.
 export LAB_SQL = $(value SQL)
+unexport SQL
 
 # Only a container that cubrid-up.sh created is started again; for any other one of the
 # same name, cubrid-up.sh stops with an explanation.
@@ -26,7 +28,7 @@ csql: ## Open CUBRID's own SQL shell, or run one statement with SQL="..."
 ifdef SQL
 	@$(CSQL) -c "$$LAB_SQL"
 else
-	@docker exec -it "$$COOKBOOK_CONTAINER" $(CSQL_ARGS)
+	@docker exec -it --user cubrid "$$COOKBOOK_CONTAINER" $(CSQL_ARGS)
 endif
 
 docker-down: ## Stop CUBRID and keep the data (scripts/cubrid-down.sh deletes it)

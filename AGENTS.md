@@ -46,7 +46,7 @@ Reproduce by running the recipe, and use `make csql` to look at the data. [docs/
 - Show the person you work with the command, the CUBRID version and both results, and suggest that they run it themselves.
 - If Docker is not available, say that this was not run. Offline tests do not replace it.
 - Changes to documentation only do not need it.
-- Do not delete the container or its volumes unless the person asks: they may hold the person's data.
+- `make docker-down` keeps the data. Do not delete the container unless the person asks: the data may be theirs.
 
 ## Human-led and bounded autonomous contributions
 

@@ -40,6 +40,7 @@ make csql SQL="SELECT VERSION()"     # run one statement
 make docker-down                     # stop it and keep the data
 ```
 
-If port 33000 is taken, add `CUBRID_TEST_PORT=33522`, or any free port, to each command. These
+If port 33000 is taken, add `CUBRID_TEST_PORT=33522`, or any free port, to each command.
+Tests and examples that connect to this server need the same port in their own setting. These
 commands use the same container as the scripts in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md);
 `scripts/cubrid-down.sh` deletes it with its data.
