@@ -103,10 +103,10 @@ Then check that the name is free. This command must print nothing; otherwise cho
 docker ps -aq --filter name=cubrid-cookbook-verify-NNNN
 ```
 
-Start it, and repeat the settings on every command. Keep the default CUBRID 11.4: this cookbook runs its examples only on that version.
+Start it, and repeat the settings on every command. The first command also names the image, because a value left in the shell could start another version, and this cookbook runs its examples only on CUBRID 11.4.
 
 ```bash
-make try COOKBOOK_CONTAINER=cubrid-cookbook-verify-NNNN COOKBOOK_PORT=33114 COOKBOOK_DB=cookbook COOKBOOK_USER=cookbook COOKBOOK_PASSWORD=cookbook-local-only
+make try COOKBOOK_CONTAINER=cubrid-cookbook-verify-NNNN COOKBOOK_PORT=33114 COOKBOOK_DB=cookbook COOKBOOK_USER=cookbook COOKBOOK_PASSWORD=cookbook-local-only CUBRID_IMAGE=cubrid/cubrid:11.4
 make csql COOKBOOK_CONTAINER=cubrid-cookbook-verify-NNNN COOKBOOK_PORT=33114 COOKBOOK_DB=cookbook COOKBOOK_USER=cookbook COOKBOOK_PASSWORD=cookbook-local-only SQL="SELECT VERSION()"
 ```
 
