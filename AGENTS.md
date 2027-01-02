@@ -95,7 +95,7 @@ Give the commit, the exact commands, the output of `SELECT VERSION()`, the packa
 
 Use this for another CUBRID version or a clean database, so that the person's database is not touched. Never open existing data with another CUBRID version.
 
-Choose a random number for this check and write it instead of `NNNN` in every command below, so that two checks at the same time never share a server. If port 33114 is taken, use another free port everywhere.
+Choose a random number for this check and write it instead of `NNNN` in every command below, so that two checks at the same time never share a server. If port 33114 is taken, use another free port everywhere. Pass the cookbook-specific port, database, user and disposable password explicitly so inherited environment variables cannot alter the target.
 
 Then check that the name is free. This command must print nothing; otherwise choose another number.
 
@@ -106,8 +106,8 @@ docker ps -aq --filter name=cubrid-cookbook-verify-NNNN
 Start it, and repeat the settings on every command. For another version, also add `CUBRID_IMAGE=cubrid/cubrid:11.2` to the first command:
 
 ```bash
-make try COOKBOOK_CONTAINER=cubrid-cookbook-verify-NNNN CUBRID_TEST_PORT=33114
-make csql COOKBOOK_CONTAINER=cubrid-cookbook-verify-NNNN CUBRID_TEST_PORT=33114 SQL="SELECT VERSION()"
+make try COOKBOOK_CONTAINER=cubrid-cookbook-verify-NNNN COOKBOOK_PORT=33114 COOKBOOK_DB=cookbook COOKBOOK_USER=cookbook COOKBOOK_PASSWORD=cookbook-local-only
+make csql COOKBOOK_CONTAINER=cubrid-cookbook-verify-NNNN COOKBOOK_PORT=33114 COOKBOOK_DB=cookbook COOKBOOK_USER=cookbook COOKBOOK_PASSWORD=cookbook-local-only SQL="SELECT VERSION()"
 ```
 
 For scripts and tests, set the whole connection, because a value left in the shell can point to another server: `CUBRID_DSN='cubrid://cookbook:cookbook-local-only@127.0.0.1:33114/cookbook'`.
